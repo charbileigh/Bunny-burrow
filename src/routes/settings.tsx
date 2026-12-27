@@ -167,6 +167,35 @@ function SettingsPage() {
   return (
     <div>
       <PageHeader eyebrow="Settings" title="Make it yours" />
+      <div className="mb-6">
+      <Section title="Appearance">
+        <Toggle label="Dark mode" checked={ui.dark} onChange={(dark) => actions.setUi({ dark })} />
+        <p className="mt-3 text-xs text-muted-foreground">Colour scheme · {ACCENTS.find((accent) => accent.id === ui.accent)?.name}</p>
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Nine new palettes inspired by Chabi’s profile. Each has a light and dark version, including the background and cards.</p>
+        <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {ACCENTS.map((accent) => (
+            <li key={accent.id}>
+              <button
+                type="button"
+                aria-label={accent.name}
+                aria-pressed={ui.accent === accent.id}
+                title={accent.name}
+                onClick={() => actions.setUi({ accent: accent.id })}
+                className={cn(
+                  "flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl border bg-card px-2.5 py-2 text-left text-xs font-medium transition-colors hover:bg-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+                  ui.accent === accent.id && "border-primary bg-secondary",
+                )}
+              >
+                <span data-accent={accent.id} className="accent-swatch grid size-6 shrink-0 place-items-center rounded-full">
+                  {ui.accent === accent.id ? <Check className="size-3.5 text-swatch-foreground" /> : null}
+                </span>
+                <span className="min-w-0 break-words">{accent.name}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </Section>
+      </div>
       <div className="grid items-start gap-6 lg:grid-cols-2">
         <Section
           title="Focus rhythm"
@@ -244,33 +273,7 @@ function SettingsPage() {
             </div>
           </Section>
 
-          <Section title="Appearance">
-            <Toggle label="Dark mode" checked={ui.dark} onChange={(dark) => actions.setUi({ dark })} />
-            <p className="mt-3 text-xs text-muted-foreground">Colour scheme · {ACCENTS.find((accent) => accent.id === ui.accent)?.name}</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Nine new palettes inspired by Chabi’s profile. Each has a light and dark version, including the background and cards.</p>
-            <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {ACCENTS.map((accent) => (
-                <li key={accent.id}>
-                  <button
-                    type="button"
-                    aria-label={accent.name}
-                    aria-pressed={ui.accent === accent.id}
-                    title={accent.name}
-                    onClick={() => actions.setUi({ accent: accent.id })}
-                    className={cn(
-                      "flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl border bg-card px-2.5 py-2 text-left text-xs font-medium transition-colors hover:bg-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
-                      ui.accent === accent.id && "border-primary bg-secondary",
-                    )}
-                  >
-                    <span data-accent={accent.id} className="accent-swatch grid size-6 shrink-0 place-items-center rounded-full">
-                      {ui.accent === accent.id ? <Check className="size-3.5 text-swatch-foreground" /> : null}
-                    </span>
-                    <span className="min-w-0 break-words">{accent.name}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </Section>
+
 
           <Section title="Alerts">
             <Toggle

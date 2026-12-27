@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Moon, Sun, Volume2 } from "lucide-react";
+import { Moon, Palette, Sun, Volume2 } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -61,10 +61,18 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </Link>
               ))}
             </nav>
+            <Link
+              to="/settings"
+              aria-label="Colour schemes"
+              title="Colour schemes"
+              className="ml-auto grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring sm:ml-0"
+            >
+              <Palette className="size-4" />
+            </Link>
             <Button
               variant="ghost"
               size="icon"
-              className="ml-auto rounded-full sm:ml-0"
+              className="rounded-full"
               aria-label={ui.dark ? "Switch to light mode" : "Switch to dark mode"}
               onClick={() => actions.setUi({ dark: !ui.dark })}
             >
