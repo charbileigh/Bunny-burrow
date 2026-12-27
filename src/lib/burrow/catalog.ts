@@ -150,5 +150,14 @@ export const ACCENTS = [
   { id: "lavender", name: "Lavender" },
   { id: "plum", name: "Plum" },
   { id: "cocoa", name: "Cocoa" },
+  { id: "paper", name: "Paper" },
+  { id: "petal", name: "Petal" },
+  { id: "lilac", name: "Lilac" },
+  { id: "buttercream", name: "Buttercream" },
+  { id: "cherry", name: "Cherry" },
+  { id: "mauve", name: "Mauve" },
+  { id: "midnight", name: "Midnight" },
+  { id: "ocean", name: "Ocean" },
+  { id: "iris", name: "Iris" },
 ] as const;
 export type AccentId = (typeof ACCENTS)[number]["id"];

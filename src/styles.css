@@ -74,8 +74,10 @@
   --color-sidebar-ring: var(--sidebar-ring);
   --color-glow: var(--glow);
   --color-track: var(--track);
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --color-swatch-foreground: oklch(0.99 0 0);
+  --font-display: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 :root {
@@ -152,6 +154,48 @@
 [data-accent="plum"] { --ah: 335; --ac: 0.13; }
 [data-accent="cocoa"] { --ah: 55; --ac: 0.05; }
 
+/* Profile-inspired palettes tint the whole room, not only the timer ring. */
+[data-accent="paper"] { --ah: 355; --ac: 0.09; --ph: 80; --pc: 0.008; }
+[data-accent="petal"] { --ah: 20; --ac: 0.14; --ph: 25; --pc: 0.038; }
+[data-accent="lilac"] { --ah: 300; --ac: 0.13; --ph: 300; --pc: 0.033; }
+[data-accent="buttercream"] { --ah: 245; --ac: 0.12; --ph: 100; --pc: 0.05; }
+[data-accent="cherry"] { --ah: 345; --ac: 0.18; --ph: 350; --pc: 0.044; }
+[data-accent="mauve"] { --ah: 85; --ac: 0.085; --ph: 325; --pc: 0.018; }
+[data-accent="midnight"] { --ah: 190; --ac: 0.09; --ph: 278; --pc: 0.045; }
+[data-accent="ocean"] { --ah: 35; --ac: 0.1; --ph: 205; --pc: 0.035; }
+[data-accent="iris"] { --ah: 288; --ac: 0.16; --ph: 288; --pc: 0.038; }
+
+[data-accent]:is([data-accent="paper"], [data-accent="petal"], [data-accent="lilac"], [data-accent="buttercream"], [data-accent="cherry"], [data-accent="mauve"], [data-accent="midnight"], [data-accent="ocean"], [data-accent="iris"]) {
+  color-scheme: light;
+  --background: oklch(0.965 var(--pc) var(--ph));
+  --foreground: oklch(0.27 0.014 var(--ph));
+  --card: oklch(0.992 calc(var(--pc) * 0.2) var(--ph));
+  --primary: oklch(0.44 var(--ac) var(--ah));
+  --muted: oklch(0.925 calc(var(--pc) * 0.9) var(--ph));
+  --muted-foreground: oklch(0.47 0.023 var(--ph));
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: oklch(0.9 calc(var(--pc) + 0.015) var(--ph));
+  --border: oklch(0.83 calc(var(--pc) * 0.7) var(--ph));
+  --input: var(--border);
+  --track: var(--accent);
+  --glow: oklch(0.9 calc(var(--pc) + 0.025) var(--ph));
+
+  &.dark {
+    color-scheme: dark;
+    --background: oklch(0.32 calc(var(--pc) * 1.4) var(--ph));
+    --foreground: oklch(0.96 0.014 var(--ph));
+    --card: oklch(0.365 calc(var(--pc) * 1.1) var(--ph));
+    --primary: oklch(0.84 calc(var(--ac) * 0.8) var(--ah));
+    --primary-foreground: oklch(0.25 0.03 var(--ph));
+    --muted: oklch(0.39 calc(var(--pc) * 1.2) var(--ph));
+    --muted-foreground: oklch(0.855 0.023 var(--ph));
+    --accent: oklch(0.42 calc(var(--pc) * 1.4) var(--ph));
+    --border: oklch(0.5 var(--pc) var(--ph));
+    --glow: oklch(0.43 calc(var(--pc) * 1.5) var(--ph));
+  }
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -177,6 +221,7 @@
 }
 
 @utility eyebrow {
+  font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.16em;

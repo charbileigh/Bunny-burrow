@@ -246,23 +246,26 @@ function SettingsPage() {
 
           <Section title="Appearance">
             <Toggle label="Dark mode" checked={ui.dark} onChange={(dark) => actions.setUi({ dark })} />
-            <p className="mt-2 text-xs text-muted-foreground">Colour</p>
-            <ul className="mt-2 flex flex-wrap gap-2.5">
+            <p className="mt-3 text-xs text-muted-foreground">Colour scheme · {ACCENTS.find((accent) => accent.id === ui.accent)?.name}</p>
+            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Nine new palettes inspired by Chabi’s profile. Each has a light and dark version, including the background and cards.</p>
+            <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {ACCENTS.map((accent) => (
                 <li key={accent.id}>
                   <button
                     type="button"
-                    data-accent={accent.id}
                     aria-label={accent.name}
                     aria-pressed={ui.accent === accent.id}
                     title={accent.name}
                     onClick={() => actions.setUi({ accent: accent.id })}
                     className={cn(
-                      "accent-swatch grid size-9 cursor-pointer place-items-center rounded-full ring-offset-2 ring-offset-card transition-shadow",
-                      ui.accent === accent.id && "ring-2 ring-foreground",
+                      "flex min-h-11 w-full cursor-pointer items-center gap-2 rounded-xl border bg-card px-2.5 py-2 text-left text-xs font-medium transition-colors hover:bg-secondary focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring",
+                      ui.accent === accent.id && "border-primary bg-secondary",
                     )}
                   >
-                    {ui.accent === accent.id ? <Check className="size-4 text-primary-foreground" /> : null}
+                    <span data-accent={accent.id} className="accent-swatch grid size-6 shrink-0 place-items-center rounded-full">
+                      {ui.accent === accent.id ? <Check className="size-3.5 text-swatch-foreground" /> : null}
+                    </span>
+                    <span className="min-w-0 break-words">{accent.name}</span>
                   </button>
                 </li>
               ))}
